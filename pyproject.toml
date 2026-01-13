@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nba-log"
+version = "0.1.0"
+authors = [
+  { name="Ahmad Didik Setiyadi", email="ahmad.didik@nusapalagroup.id" },
+]
+description = "A ported Go logger with ANSI styling and file rotation"
+readme = "README.md"
+requires-python = ">=3.7"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

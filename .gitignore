@@ -1,0 +1,12 @@
+# Python build artifacts
+dist/
+build/
+*.egg-info/
+
+# Bytecode
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+.vscode/

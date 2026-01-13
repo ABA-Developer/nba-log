@@ -1,0 +1,37 @@
+name: Publish to PyPI
+
+on:
+  release:
+    # This triggers the workflow only when you officially 
+    # "Publish" a release on GitHub.
+    types: [published]
+
+jobs:
+  build-n-publish:
+    name: Build and publish Python 🐍 distributions 📦 to PyPI
+    runs-on: ubuntu-latest
+    
+    # REQUIRED for Trusted Publishing (OIDC)
+    permissions:
+      id-token: write  # To authenticate with PyPI
+      contents: read   # To checkout your code
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.x"
+
+    - name: Install build dependencies
+      run: python -m pip install build
+
+    - name: Build package
+      run: python -m build
+
+    - name: Publish package distributions to PyPI
+      uses: pypa/gh-action-pypi-publish@release/v1
+      # No username or password needed here! 
+      # The 'id-token' permission handles it.
